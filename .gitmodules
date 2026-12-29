@@ -1,0 +1,9 @@
+[submodule "C-Sharp-Mad-Lib"]
+	path = C-Sharp-Mad-Lib
+	url = "C:\\Users\\Joshua\\Downloads\\C# Mad Libs\\C-Sharp-Mad-Lib"
+[submodule "GameCollection"]
+	path = GameCollection
+	url = "C:\\Users\\Joshua\\Downloads\\C# Mad Libs\\GameCollection"
+[submodule "MadLibs.Blazor"]
+	path = MadLibs.Blazor
+	url = "C:\\Users\\Joshua\\Downloads\\C# Mad Libs\\MadLibs.Blazor"
