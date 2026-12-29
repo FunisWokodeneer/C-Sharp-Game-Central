@@ -1,6 +1,6 @@
 [submodule "C-Sharp-Mad-Lib"]
 	path = C-Sharp-Mad-Lib
-	url = "C:\\Users\\Joshua\\Downloads\\C# Mad Libs\\C-Sharp-Mad-Lib"
+	url = https://github.com/FunisWokodeneer/C-Sharp-Mad-Lib.git
 [submodule "GameCollection"]
 	path = GameCollection
 	url = "C:\\Users\\Joshua\\Downloads\\C# Mad Libs\\GameCollection"
