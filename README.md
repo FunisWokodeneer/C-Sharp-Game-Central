@@ -39,6 +39,16 @@ The goal is to provide a lightweight, extensible game center where you can:
 
 ---
 
+## Game Central Website
+
+The Game Central landing page is published with GitHub Pages:
+
+**Website:** https://funiswokodeneer.github.io/C-Sharp-Game-Centeral/
+
+The page is maintained in `site/`. The `Deploy Game Central website` GitHub Actions workflow publishes it when changes to `site/` or the workflow are pushed to `master`. You can also start a deployment manually from the repository's **Actions** tab using **Run workflow**.
+
+---
+
 ## Features
 
 - 🎮 **Multiple games in one place** — Each game is a self-contained submodule
