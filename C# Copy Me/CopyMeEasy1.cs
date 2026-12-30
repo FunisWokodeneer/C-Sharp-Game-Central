@@ -8,17 +8,34 @@ namespace C__Copy_Me
     {
         public static void Start()
         {
+            // Ask the player if they already know how to play.
             Console.WriteLine("Do you know how the game works?");
+
+            // Read their answer, remove extra spaces, and convert it to lowercase.
             string tutorial = Console.ReadLine().Trim().ToLower();
 
+            // Check whether the player answered "yes" or "y".
             bool knowsGame = tutorial == "yes" || tutorial == "y";
-            Console.ForegroundColor = ConsoleColor.Green;
-            Console.WriteLine("Great! Let's get started.");
-            Game();
 
-            bool knowsGame = tutorial == "no" || tutorial == "n";
-            Console.ForegroundColor = ConsoleColor.Cyan;
-            Console.WriteLine("No worries! Let's go through the tutorial.");
+            // If knowsGame is true, run this section.
+            if (knowsGame)
+            {
+                Console.ForegroundColor = ConsoleColor.Green;
+                Console.WriteLine("Great! Let's get started.");
+
+                // Start the actual game.
+                Game();
+            }
+
+            // Otherwise, check whether the player answered "no" or "n".
+            else if (tutorial == "no" || tutorial == "n")
+            {
+                Console.ForegroundColor = ConsoleColor.Cyan;
+                Console.WriteLine("No worries! Let's go through the tutorial.");
+            }
+
+            // If neither condition is true, neither section runs.
+            // You can add input validation later!
         }
 
         public static void Game()
