@@ -18,7 +18,10 @@ jobs:
       - name: Check out repository and submodules
         uses: actions/checkout@v4
         with:
-          submodules: recursive
+          submodules: false
+
+      - name: Initialize the console app submodule only
+        run: git submodule update --init C-Sharp-Mad-Lib
 
       - name: Set up .NET 10
         uses: actions/setup-dotnet@v4
