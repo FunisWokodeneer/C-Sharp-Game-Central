@@ -1,0 +1,50 @@
+name: Release console app
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "C-Sharp-Mad-Lib"
+      - ".github/workflows/release-console-app.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+    steps:
+      - name: Check out Game Central
+        uses: actions/checkout@v4
+
+      - name: Check out the C# console game source
+        uses: actions/checkout@v4
+        with:
+          repository: FunisWokodeneer/C-Sharp-Mad-Lib
+          ref: main
+          path: console-source
+
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Publish self-contained Windows console app
+        run: dotnet publish "console-source/C-Sharp-Mad-Lib/MadLib.csproj" --configuration Release --runtime win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=None -p:DebugSymbols=false --output "${{ github.workspace }}/publish"
+
+      - name: Package download
+        shell: pwsh
+        run: Compress-Archive -Path "${{ github.workspace }}/publish/*" -DestinationPath "${{ github.workspace }}/GameCentral-MadLibs-win-x64.zip" -Force
+
+      - name: Publish GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: console-app-${{ github.run_number }}
+          name: C# Game Central Console App ${{ github.run_number }}
+          body: |
+            Download the Windows x64 self-contained console version of Mad Libs.
+
+            Extract the ZIP and run MadLib.exe in Windows Terminal or Command Prompt. No separate .NET installation is required.
+          files: GameCentral-MadLibs-win-x64.zip
+          make_latest: true
