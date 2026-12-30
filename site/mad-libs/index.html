@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0c10">
+  <meta name="description" content="Play Mad Libs in your browser — a console-style word game by FunisWokodeneer.">
+  <title>Mad Libs — C# Game Central</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      background: #0b0c10;
+      color: #c5c6c7;
+      --accent: #66fcf1;
+      --muted: #45a29e;
+      --input-bg: #1f2833;
+      --border: #45a29e;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background: #0b0c10;
+      color: #c5c6c7;
+      font-size: 1rem;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .shell {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid #1f2833;
+      padding-bottom: 16px;
+    }
+
+    .back {
+      color: #66fcf1;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .back:hover { text-decoration: underline; }
+
+    h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      letter-spacing: 0.08em;
+      color: #66fcf1;
+    }
+
+    .console {
+      border: 1px solid #1f2833;
+      border-radius: 10px;
+      background: #0b0c10;
+      min-height: 320px;
+      max-height: 70vh;
+      overflow: auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+
+    .line {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      animation: fadeIn 0.25s ease both;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .prompt {
+      color: #45a29e;
+      font-weight: 700;
+      user-select: none;
+      min-width: 26px;
+      text-align: right;
+    }
+
+    .text {
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .text.story { color: #c5c6c7; font-size: 1.05rem; }
+    .text.hint { color: #888; font-size: 0.85rem; font-style: italic; }
+    .text.error { color: #ff6b6b; }
+
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+      animation: slideIn 0.3s ease both;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    input#answer {
+      flex: 1;
+      background: #1f2833;
+      border: 1px solid #45a29e;
+      color: #c5c6c7;
+      font: inherit;
+      font-size: 1rem;
+      padding: 10px 14px;
+      border-radius: 6px;
+      outline: none;
+      min-height: 44px;
+    }
+
+    input#answer::placeholder { color: #667; }
+    input#answer:focus { border-color: #66fcf1; box-shadow: 0 0 0 3px rgba(102,252,241,0.15); }
+
+    button#submit {
+      background: #45a29e;
+      border: none;
+      color: #0b0c10;
+      font: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0 20px;
+      border-radius: 6px;
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    button#submit:hover { background: #66fcf1; }
+    button#submit:active { transform: translateY(1px); }
+    button#submit:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .controls {
+      margin-top: 20px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .button {
+      background: #1f2833;
+      border: 1px solid #45a29e;
+      color: #66fcf1;
+      font: inherit;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .button:hover { background: #45a29e; color: #0b0c10; }
+
+    .hidden { display: none !important; }
+
+    .story-block {
+      background: #11171e;
+      border-left: 3px solid #45a29e;
+      padding: 16px 20px;
+      border-radius: 0 8px 8px 0;
+      margin-top: 6px;
+      white-space: pre-wrap;
+      font-size: 1.05rem;
+      color: #c5c6c7;
+    }
+
+    .label {
+      color: #45a29e;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid #1f2833;
+      color: #667;
+      font-size: 0.8rem;
+      text-align: center;
+    }
+
+    footer a { color: #66fcf1; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <a class="back" href="./">&#8592; Game Central</a>
+      <h1>Mad Libs</h1>
+    </header>
+
+    <div class="console" id="console" role="log" aria-live="polite">
+      <div class="line">
+        <span class="prompt">$</span>
+        <span class="text">Welcome to Mad Libs Console.</span>
+      </div>
+      <div class="line">
+        <span class="prompt">$</span>
+        <span class="text hint">Fill in each word when prompted, then read your story.</span>
+      </div>
+      <div class="line">
+        <span class="prompt">$</span>
+        <span class="text hint">Type your answer and press Enter.</span>
+      </div>
+    </div>
+
+    <div class="input-row hidden" id="inputRow">
+      <span class="prompt" id="currentPrompt">$</span>
+      <input id="answer" type="text" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" placeholder="Type your word...">
+      <button id="submit">Enter</button>
+    </div>
+
+    <div class="controls hidden" id="controls">
+      <button class="button" id="playAgain">Play again</button>
+      <a class="button" href="./">Back to Game Central</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const stories = [
+        {
+          title: "The Grand Premiere",
+          blanks: [
+            { label: "A person's name", key: "name" },
+            { label: "A place", key: "place" },
+            { label: "A number", key: "number" },
+            { label: "An adjective", key: "adj1" },
+            { label: "A plural noun", key: "noun1" },
+            { label: "A verb ending in -ing", key: "verb1" },
+            { label: "A silly sound", key: "sound" }
+          ],
+          template: (w) => `
+${w.name} arrived at ${w.place} exactly ${w.number} minutes late.
+The room was ${w.adj1}, filled with ${w.noun1} and the smell of something burning.
+Without a word, ${w.name} started ${w.verb1} across the floor.
+Everyone froze. Then, from the back of the room, someone shouted: "${w.sound}!"
+It was the best premiere ${w.place} had ever seen.`
+        },
+        {
+          title: "Space Mission",
+          blanks: [
+            { label: "An exclamation", key: "excl" },
+            { label: "A planet", key: "planet" },
+            { label: "A food", key: "food" },
+            { label: "An animal", key: "animal" },
+            { label: "A verb", key: "verb" },
+            { label: "An adjective", key: "adj" },
+            { label: "A number", key: "num" }
+          ],
+          template: (w) => `
+"${w.excl}!" shouted Captain Nova as the ship entered orbit around ${w.planet}.
+The sensors detected ${w.num} strange lifeforms below — each one craving ${w.food}.
+"We must ${w.verb} immediately," said the ${w.adj} science officer.
+But then the ${w.animal} chewed through the main cable.
+Mission status: unexpectedly delicious.`
+        },
+        {
+          title: "The Great Bake-Off",
+          blanks: [
+            { label: "A dessert", key: "dessert" },
+            { label: "A kitchen tool", key: "tool" },
+            { label: "An adjective", key: "adj1" },
+            { label: "A verb ending in -ed", key: "verb" },
+            { label: "A flavor", key: "flavor" },
+            { label: "A celebrity", key: "celeb" },
+            { label: "A number", key: "num" }
+          ],
+          template: (w) => `
+The judges stared at the ${w.dessert} sitting on the ${w.tool}.
+It looked ${w.adj1} and smelled suspiciously like ${w.flavor}.
+"I'm ${w.verb}," whispered ${w.celeb}, sweating under the studio lights.
+Only ${w.num} minutes remained before the oven timer screamed.
+Someone had to eat it. Fast.`
+        }
+      ];
+
+      const consoleEl = document.getElementById("console");
+      const inputRow = document.getElementById("inputRow");
+      const answerInput = document.getElementById("answer");
+      const submitBtn = document.getElementById("submit");
+      const currentPromptEl = document.getElementById("currentPrompt");
+      const controls = document.getElementById("controls");
+
+      let state = "idle"; // idle | asking | showing
+      let currentStory = null;
+      let answers = {};
+      let blankIndex = 0;
+
+      function log(text, className = "") {
+        const div = document.createElement("div");
+        div.className = "line";
+        const prompt = document.createElement("span");
+        prompt.className = "prompt";
+        prompt.textContent = "$";
+        const span = document.createElement("span");
+        span.className = "text " + className;
+        span.textContent = text;
+        div.appendChild(prompt);
+        div.appendChild(span);
+        consoleEl.appendChild(div);
+        consoleEl.scrollTop = consoleEl.scrollHeight;
+        return div;
+      }
+
+      function clearInput() {
+        answerInput.value = "";
+        answerInput.disabled = false;
+        submitBtn.disabled = false;
+        answerInput.focus();
+      }
+
+      function showStory() {
+        const block = document.createElement("div");
+        block.className = "story-block";
+        block.textContent = currentStory.template(answers);
+        consoleEl.appendChild(block);
+        consoleEl.scrollTop = consoleEl.scrollHeight;
+
+        log("Story complete. Type 'play again' or click Play again to start over.", "hint");
+        inputRow.classList.add("hidden");
+        controls.classList.remove("hidden");
+        state = "idle";
+      }
+
+      function askNext() {
+        if (blankIndex >= currentStory.blanks.length) {
+          showStory();
+          return;
+        }
+
+        const blank = currentStory.blanks[blankIndex];
+        currentPromptEl.textContent = `> ${blank.label}`;
+        log(`Enter a ${blank.label.toLowerCase()}:`, "hint");
+        inputRow.classList.remove("hidden");
+        controls.classList.add("hidden");
+        clearInput();
+        state = "asking";
+      }
+
+      function submitAnswer() {
+        const value = answerInput.value.trim();
+        if (!value) {
+          answerInput.focus();
+          return;
+        }
+
+        const blank = currentStory.blanks[blankIndex];
+        answers[blank.key] = value;
+
+        log(`> ${value}`);
+        blankIndex++;
+        answerInput.disabled = true;
+        submitBtn.disabled = true;
+
+        // small pause so the user sees their entry before the next prompt
+        setTimeout(askNext, 400);
+      }
+
+      function start() {
+        answers = {};
+        blankIndex = 0;
+        currentStory = stories[Math.floor(Math.random() * stories.length)];
+        log(`Loading story: ${currentStory.title}...`);
+        setTimeout(() => {
+          log("Ready. Answer the prompts below.");
+          askNext();
+        }, 600);
+      }
+
+      submitBtn.addEventListener("click", submitAnswer);
+      answerInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") submitAnswer();
+      });
+
+      document.getElementById("playAgain").addEventListener("click", () => {
+        controls.classList.add("hidden");
+        start();
+      });
+
+      start();
+    })();
+  </script>
+</body>
+</html>
