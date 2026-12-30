@@ -45,7 +45,9 @@ The Game Central landing page is published with GitHub Pages:
 
 **Website:** https://funiswokodeneer.github.io/C-Sharp-Game-Centeral/
 
-The Mad Libs preview link downloads the Windows x64 console app: [Download Mad Libs](https://github.com/FunisWokodeneer/C-Sharp-Game-Central/releases/latest/download/GameCentral-MadLibs-win-x64.zip). The release is built automatically from the C# console project by the `Release console app` GitHub Actions workflow. Extract the ZIP and run `MadLib.exe` in Windows Terminal or Command Prompt. No separate .NET installation is required.\n\nThe page is maintained in `site/`. The `Deploy Game Central website` GitHub Actions workflow publishes it when changes to `site/` or the workflow are pushed to `master`. You can also start a deployment manually from the repository's **Actions** tab using **Run workflow**.
+The Mad Libs preview link downloads the Windows x64 console app: [Download Mad Libs](https://github.com/FunisWokodeneer/C-Sharp-Game-Central/releases/latest/download/GameCentral-MadLibs-win-x64.zip). The release is built automatically from the C# console project by the `Release console app` GitHub Actions workflow. Extract the ZIP and run `MadLib.exe` in Windows Terminal or Command Prompt. No separate .NET installation is required.
+
+The page is maintained in `site/`. The `Deploy Game Central website` GitHub Actions workflow publishes it when changes to `site/` or the workflow are pushed to `master`. You can also start a deployment manually from the repository's **Actions** tab using **Run workflow**.
 
 ---
 
