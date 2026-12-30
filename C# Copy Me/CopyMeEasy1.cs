@@ -15,6 +15,10 @@ namespace C__Copy_Me
             Console.ForegroundColor = ConsoleColor.Green;
             Console.WriteLine("Great! Let's get started.");
             Game();
+
+            bool knowsGame = tutorial == "no" || tutorial == "n";
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.WriteLine("No worries! Let's go through the tutorial.");
         }
 
         public static void Game()
