@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: update-game-submodules
@@ -27,9 +28,11 @@ jobs:
         run: git submodule update --init --remote C-Sharp-Mad-Lib
 
       - name: Commit updated submodule reference
+        id: commit
         shell: bash
         run: |
           if git diff --quiet -- C-Sharp-Mad-Lib; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "The C# Mad Libs submodule is already up to date."
             exit 0
           fi
@@ -38,3 +41,10 @@ jobs:
           git add C-Sharp-Mad-Lib
           git commit -m "chore: update C# Mad Libs submodule"
           git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Build and publish updated console release
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run release-console-app.yml --ref master
