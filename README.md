@@ -20,3 +20,4 @@ You can play all of the games when you download the console app.
 
 ## AI Use
 This project was created with the help of AI. I used NVIDIA's Nemotron 3.5 Super VL 120b a12b in Visual Studio to help me made GitHub Actions to make the sub-repos auto-update whenever there is a push so that they're always up to date and help with some C# coding questions (and for commit msgs). Also my VS Copilot Chat just broke down so I can't use AI right now for help... -12/31/26
+Also, ChatGPT created the C#_Game_Centeral.csproj file for me because Visual Studio didn't create one and I don't know how to do it...
