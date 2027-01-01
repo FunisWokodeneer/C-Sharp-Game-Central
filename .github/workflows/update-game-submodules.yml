@@ -18,13 +18,13 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || github.event.client_payload.repository == 'FunisWokodeneer/C-Sharp-Mad-Lib'
     runs-on: ubuntu-latest
     steps:
-      - name: Check out Game Central
+      - name: Check out Game Central without initializing the old submodule pin
         uses: actions/checkout@v4
         with:
-          submodules: true
+          submodules: false
           fetch-depth: 0
 
-      - name: Update official game submodule
+      - name: Fetch the latest official game submodule
         run: git submodule update --init --remote C-Sharp-Mad-Lib
 
       - name: Commit updated submodule reference
