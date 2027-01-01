@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>Exe</OutputType>
+		<TargetFramework>net10.0</TargetFramework>
+
+		<AssemblyName>CSharpGameCentral</AssemblyName>
+		<RootNamespace>CSharpGameCentral</RootNamespace>
+
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+
+		<!-- Only compile files explicitly included below -->
+		<EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+
+	</PropertyGroup>
+
+	<ItemGroup>
+		<!-- Only compile the central launcher -->
+		<Compile Include="Landing.cs" />
+	</ItemGroup>
+
+</Project>

@@ -10,5 +10,7 @@ public class Project
         Console.WriteLine("E. Exit");
 		string gamePlay = Console.ReadLine();
 
+		if gamePlay.Trim() == "1"
+
     }
 }
